@@ -3,4 +3,5 @@ numpy>=1.21.0
 torch>=2.0.0
 pygame>=2.5.0
 opencv-python>=4.8.0
+Pillow>=10.0.0  # 用于生成 GIF
 

@@ -53,3 +53,70 @@ flappy_Brid_RL/
 ├── assets/             # 游戏资源（图片/音效等）
 ├── requirements.txt    # Python 依赖
 └── README.md           # 项目说明文档
+```
+
+---
+
+## 🚀 快速开始（Quick Start）
+
+### 安装依赖
+
+```bash
+pip install -r requirements.txt
+```
+
+### 快速训练（Fast Training）
+
+使用 `FAST_TRAIN=1` 环境变量可关闭渲染和 FPS 限制，大幅加速训练：
+
+```bash
+cd agent
+FAST_TRAIN=1 python Brid_ppo.py
+```
+
+> 💡 快速训练模式下窗口可能显示黑屏，这是正常的（渲染已关闭）
+
+### 正常训练（带渲染）
+
+```bash
+cd agent
+python Brid_ppo.py
+```
+
+### 测试模型（Test）
+
+训练完成后，修改 `Brid_ppo.py` 底部代码，取消测试部分注释：
+
+```python
+# 测试
+model_dir = Path(__file__).resolve().parents[1] / "model"
+load_and_test(str(model_dir / "checkpoint_latest.pth"), num_episodes=20)
+```
+
+或者测试最佳模型：
+
+```bash
+cd agent
+python Brid_ppo.py  # 确保 main 中调用 load_and_test
+```
+
+---
+
+## 📊 训练效果（Results）
+
+<!-- 在这里放置训练结果图片 -->
+
+### 演示效果
+
+![游戏演示](assets/images/demo.gif)
+
+---
+
+## 📝 奖励设计（Reward Design）
+
+| 事件 | 奖励 |
+|------|------|
+| 存活（每步） | +0.01 |
+| 成功穿过管道 | +10 |
+| 撞到管道/地面 | -10 |
+| 飞到天花板 | -0.05（不结束）|
